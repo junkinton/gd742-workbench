@@ -1,0 +1,2701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0F4C81" />
+<meta name="format-detection" content="telephone=no" />
+<title>粤价函〔2011〕742号 · 造价咨询费计算工作台</title>
+<meta name="description" content="广东省粤价函〔2011〕742号建设工程造价咨询费计算工作台，支持12项服务自动分档累进计费与自定义打折下浮。" />
+<meta property="og:title" content="粤价函〔2011〕742号 · 造价咨询费计算工作台" />
+<meta property="og:description" content="选择742服务类型自动计算基础费，支持快捷/自定义打折下浮、大写金额与多项目汇总。" />
+<style>
+  :root {
+    --bg: #F2F6FC;
+    --surface: #FFFFFF;
+    --surface-soft: #F7FAFF;
+    --surface-active: #EDF4FF;
+    --border: #DCE7F7;
+    --border-strong: #B9D0F0;
+    --primary: #1664D8;
+    --primary-hover: #0E4EB0;
+    --primary-deep: #0F4C81;
+    --primary-soft: #E6F0FF;
+    --accent-cyan: #0EA5E9;
+    --text: #16263B;
+    --text-secondary: #3C506B;
+    --muted: #5A6B82;
+    --muted-light: #7D8FA6;
+    --success: #0F8A5F;
+    --success-bg: #EAF8F2;
+    --warning: #B76E00;
+    --warning-bg: #FFF6E5;
+    --danger: #C53030;
+    --danger-bg: #FDECEC;
+    --shadow: 0 6px 24px rgba(15, 76, 129, 0.06);
+    --shadow-hover: 0 10px 28px rgba(15, 76, 129, 0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  button,
+  input,
+  label,
+  .service-card {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, #0F4C81 0%, #1664D8 65%, #2378E8 100%);
+    color: #FFFFFF;
+    padding: calc(18px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 18px calc(24px + env(safe-area-inset-left));
+    box-shadow: 0 4px 20px rgba(15, 76, 129, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .h-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .h-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .h-btn.solid {
+    background: #FFFFFF;
+    color: var(--primary-deep);
+    border-color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .h-btn.solid:hover {
+    background: #EDF4FF;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px calc(24px + env(safe-area-inset-right)) 36px calc(24px + env(safe-area-inset-left));
+  }
+
+  .workbench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.95fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .header-tag {
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  /* Service groups & cards */
+  .service-group {
+    margin-bottom: 14px;
+  }
+
+  .service-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .group-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 8px;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .group-label::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0.7;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .service-card {
+    appearance: none;
+    text-align: left;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+  }
+
+  .service-card:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-soft);
+  }
+
+  .service-card.active {
+    border-color: var(--primary);
+    background: var(--surface-active);
+    box-shadow: 0 0 0 2px rgba(22, 100, 216, 0.14);
+  }
+
+  .sc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sc-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .service-card.active .sc-name {
+    color: var(--primary-deep);
+  }
+
+  .sc-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #C2D4EC;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: transparent;
+    transition: all 0.15s ease;
+  }
+
+  .service-card.active .sc-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .sc-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .sc-rate {
+    color: var(--primary);
+    font-weight: 600;
+    background: rgba(22, 100, 216, 0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* Service Note Banner */
+  .note-banner {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: #F4F8FF;
+    border: 1px solid #D5E5FC;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .note-banner strong {
+    color: var(--primary-deep);
+  }
+
+  /* Inputs */
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .field-hint {
+    font-weight: 400;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .input-group {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: #FFFFFF;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .input-group:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 100, 216, 0.12);
+  }
+
+  .input-group input[type="number"],
+  .input-group input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  .input-group.lg input {
+    font-size: 18px;
+    padding: 12px 14px;
+  }
+
+  .input-addon {
+    background: var(--surface-soft);
+    border-left: 1px solid var(--border);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .unit-switch {
+    display: flex;
+    background: var(--surface-soft);
+    border-left: 1px solid var(--border);
+    padding: 3px;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .unit-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .unit-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    background: #FFFFFF;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .text-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 100, 216, 0.12);
+  }
+
+  .toggle-row {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    user-select: none;
+  }
+
+  .switch-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .audit-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px dashed #93B9EA;
+    background: #F5F9FF;
+  }
+
+  .audit-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .radio-pills {
+    display: inline-flex;
+    background: #E4EEFB;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+
+  .radio-pill {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .radio-pill.active {
+    background: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 76, 129, 0.12);
+  }
+
+  /* Discount Controls */
+  .preset-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-soft);
+  }
+
+  .preset-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(22, 100, 216, 0.24);
+  }
+
+  .slider-wrap {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .slider-top strong {
+    color: var(--primary);
+    font-size: 13px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    background: transparent;
+    cursor: pointer;
+    margin: 2px 0;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #D3E2F7;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(15, 76, 129, 0.32);
+    margin-top: -9px;
+  }
+
+  input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #D3E2F7;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(15, 76, 129, 0.32);
+  }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted-light);
+    margin-top: 4px;
+  }
+
+  /* Hero Result Card */
+  .hero-card {
+    background: linear-gradient(145deg, #0D4475 0%, #1664D8 65%, #2B82EE 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(15, 76, 129, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .hero-amount {
+    margin: 10px 0 4px;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    position: relative;
+    z-index: 1;
+    word-break: break-all;
+  }
+
+  .hero-amount .unit {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-left: 4px;
+  }
+
+  .hero-chinese {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 10px;
+    border-radius: 7px;
+    display: inline-block;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .floor-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFE9B3;
+    background: rgba(183, 110, 0, 0.42);
+    border: 1px solid rgba(255, 221, 148, 0.45);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+
+  .hero-kpis {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kpi-item {
+    min-width: 0;
+  }
+
+  .kpi-title {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 2px;
+  }
+
+  .kpi-val {
+    font-size: 15.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--primary-deep);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: var(--surface-active);
+    border-color: var(--primary);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .btn-white {
+    background: #FFFFFF;
+    color: var(--primary-deep);
+    border-color: #FFFFFF;
+  }
+
+  .btn-white:hover {
+    background: #EDF4FF;
+  }
+
+  .btn-ghost-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-ghost-light:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-danger-soft {
+    color: var(--danger);
+    border-color: #F5C2C2;
+    background: #FFFFFF;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .btn-danger-soft:hover {
+    background: var(--danger-bg);
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead th {
+    background: #F4F8FF;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th.right,
+  tbody td.right,
+  tfoot td.right {
+    text-align: right;
+  }
+
+  thead th.center,
+  tbody td.center {
+    text-align: center;
+  }
+
+  tbody td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #EEF3FA;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  tbody tr.tier-active {
+    background: var(--surface-active);
+  }
+
+  tbody tr.tier-active td {
+    color: var(--primary-deep);
+    font-weight: 500;
+  }
+
+  tbody tr.tier-idle td {
+    color: var(--muted-light);
+  }
+
+  tfoot td {
+    padding: 10px 11px;
+    background: #F7FAFF;
+    font-weight: 700;
+    border-top: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  tfoot tr.final-row td {
+    background: var(--primary-soft);
+    color: var(--primary-deep);
+    font-size: 14px;
+  }
+
+  .tier-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #CBD9EC;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  tr.tier-active .tier-dot {
+    background: var(--primary);
+  }
+
+  .pill-mini {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .pill-warn {
+    background: var(--warning-bg);
+    color: var(--warning);
+  }
+
+  .pill-ok {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .empty-state {
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Reference table collapsible */
+  .ref-section {
+    margin-top: 20px;
+  }
+
+  .ref-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .ref-toggle:hover {
+    background: var(--surface-soft);
+  }
+
+  .ref-body {
+    border-top: 1px solid var(--border);
+    padding: 16px 18px;
+    display: none;
+  }
+
+  .ref-body.open {
+    display: block;
+  }
+
+  .ref-notes {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #F4F8FF;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .ref-notes ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .ref-notes li {
+    margin-bottom: 4px;
+  }
+
+  /* Summary section */
+  .summary-section {
+    margin-top: 20px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #0F4C81;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 24px rgba(15, 76, 129, 0.28);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-bar {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px 28px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Mobile sticky dock (hidden on desktop) */
+  .mobile-dock {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -6px 24px rgba(15, 76, 129, 0.12);
+    padding: 10px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dock-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dock-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dock-amount {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-deep);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .dock-amount .unit {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 2px;
+  }
+
+  .dock-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .dock-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--primary-deep);
+    border-radius: 9px;
+    padding: 0 11px;
+    min-height: 40px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .dock-btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .workbench-grid {
+      grid-template-columns: 1fr;
+    }
+    .container {
+      padding: 14px calc(14px + env(safe-area-inset-right)) 20px calc(14px + env(safe-area-inset-left));
+    }
+    .app-header {
+      padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left));
+    }
+    .footer-bar {
+      padding: 0 calc(14px + env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    }
+    .mobile-dock {
+      display: flex;
+    }
+    .toast {
+      left: 16px;
+      right: 16px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .service-grid,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .brand-title {
+      font-size: 16.5px;
+    }
+    .brand-sub {
+      font-size: 12px;
+    }
+    .header-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .h-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      font-size: 12px;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 6px;
+      font-size: 13px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .service-card {
+      min-height: 44px;
+      padding: 12px;
+    }
+    .unit-btn,
+    .radio-pill,
+    .btn {
+      min-height: 44px;
+    }
+    .btn-danger-soft {
+      min-height: 38px;
+    }
+    .card-body {
+      padding: 14px;
+    }
+    .card-header {
+      padding: 12px 14px;
+    }
+    .hero-card {
+      padding: 16px;
+    }
+    .hero-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-amount {
+      font-size: 29px;
+    }
+    thead th,
+    tbody td,
+    tfoot td {
+      padding: 8px 7px;
+      font-size: 12px;
+    }
+    tfoot tr.final-row td {
+      font-size: 12.5px;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    body {
+      background: #FFFFFF;
+      color: #000000;
+    }
+    .app-header {
+      background: #0F4C81 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      box-shadow: none;
+      padding: 14px 18px;
+    }
+    .header-actions,
+    .no-print,
+    .hero-actions,
+    .ref-section {
+      display: none !important;
+    }
+    .container {
+      padding: 12px 0;
+      max-width: 100%;
+    }
+    .workbench-grid {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      box-shadow: none;
+      border-color: #C8D7EC;
+      break-inside: avoid;
+    }
+    .hero-card {
+      background: #0F4C81 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      box-shadow: none;
+    }
+    tbody tr.tier-idle {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">742</div>
+      <div>
+        <h1 class="brand-title">粤价函〔2011〕742号 · 造价咨询费计算工作台</h1>
+        <p class="brand-sub">选择服务类型自动按差额定率分档累进计算基础费用 · 支持快捷打折与自定义下浮 · 离线可用</p>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" class="h-btn" id="btnSample">示例数据</button>
+      <button type="button" class="h-btn" id="btnCopySheet">复制计算书</button>
+      <button type="button" class="h-btn" id="btnPrint">打印 / PDF</button>
+      <button type="button" class="h-btn solid" id="btnReset">重置</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="workbench-grid">
+
+    <!-- Left Column: Inputs -->
+    <div class="col-stack no-print">
+
+      <!-- Step 1: Service Selection -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">1</span>选择 742 号文服务类型</h2>
+          <span class="header-tag" id="selectedServiceTag">工程结算编制</span>
+        </div>
+        <div class="card-body">
+          <div id="serviceContainer"></div>
+          <div class="note-banner" id="serviceNote">
+            <span>ℹ️</span>
+            <div><strong>计费口径说明：</strong><span id="serviceNoteText"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Base Amount -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">2</span>输入计费基数与项目信息</h2>
+          <span class="header-tag" id="baseLabelTag">计费基数：结算价</span>
+        </div>
+        <div class="card-body">
+          <div class="field" style="margin-bottom: 14px;">
+            <label class="field-label" for="amountInput">
+              <span id="amountFieldTitle">工程费 / 结算价</span>
+              <span class="field-hint" id="convertedHint">折合 1,912.0496 万元</span>
+            </label>
+            <div class="input-group lg">
+              <input id="amountInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="any" min="0" value="19120495.99" placeholder="请输入金额" />
+              <div class="unit-switch" id="unitSwitch">
+                <button type="button" class="unit-btn active" data-unit="yuan">元</button>
+                <button type="button" class="unit-btn" data-unit="wan">万元</button>
+              </div>
+              <div class="input-addon" id="rebarUnitAddon" style="display:none;">吨</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="projectName">
+              <span>项目名称（选填，用于计算书与汇总清单）</span>
+            </label>
+            <input id="projectName" class="text-input" type="text" autocomplete="off" enterkeyhint="done" placeholder="例如：某办公楼装修工程结算编制" />
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="floorToggle" checked />
+              <span>启用 742 号文 <strong>2,000 元保底收费</strong>（基础费不足 2,000 元按 2,000 元计）</span>
+            </label>
+            <span class="pill-mini pill-ok" id="floorStatePill">已启用</span>
+          </div>
+
+          <!-- Audit Benefit Section (only for settlement_audit) -->
+          <div class="audit-box" id="auditBox" style="display:none;">
+            <div class="audit-title">
+              <span>工程结算审核 · 效益收费（选填）</span>
+              <div class="radio-pills" id="discountScopePills">
+                <button type="button" class="radio-pill active" data-scope="all">折扣作用于总费用</button>
+                <button type="button" class="radio-pill" data-scope="basic">仅基本费打折</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label class="field-label" for="reductionInput">核减额（元，可填正数）</label>
+                <div class="input-group">
+                  <input id="reductionInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="any" min="0" value="0" placeholder="0" />
+                  <div class="input-addon">元</div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="additionInput">核增额（元，可填正数）</label>
+                <div class="input-group">
+                  <input id="additionInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="any" min="0" value="0" placeholder="0" />
+                  <div class="input-addon">元</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-row" style="margin-top: 10px; align-items: end;">
+              <div class="field">
+                <label class="field-label" for="benefitRateInput">效益收费费率（742参考 5%）</label>
+                <div class="input-group">
+                  <input id="benefitRateInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="0.1" min="0" max="100" value="5" />
+                  <div class="input-addon">%</div>
+                </div>
+              </div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); padding: 9px 12px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 9px;">
+                效益收费 = (|核减| + |核增|) × 费率 = <strong class="num" style="color: var(--primary);" id="benefitPreview">0.00 元</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Discount Controls -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-badge">3</span>设置打折 / 下浮比例</h2>
+          <span class="header-tag" id="discountBadge">8 折（下浮 20%）</span>
+        </div>
+        <div class="card-body">
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-btn" data-pct="100">不打折 (100%)</button>
+            <button type="button" class="preset-btn" data-pct="95">95折</button>
+            <button type="button" class="preset-btn" data-pct="90">9折</button>
+            <button type="button" class="preset-btn" data-pct="85">85折</button>
+            <button type="button" class="preset-btn active" data-pct="80">8折</button>
+            <button type="button" class="preset-btn" data-pct="75">75折</button>
+            <button type="button" class="preset-btn" data-pct="70">7折</button>
+            <button type="button" class="preset-btn" data-pct="60">6折</button>
+            <button type="button" class="preset-btn" data-pct="50">5折</button>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label" for="zheInput">
+                <span>折扣（折）</span>
+                <span class="field-hint">例：8.0 = 按8折计取</span>
+              </label>
+              <div class="input-group">
+                <input id="zheInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="0.1" min="0.1" max="10" value="8" />
+                <div class="input-addon">折</div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="downPctInput">
+                <span>下浮比例（%）</span>
+                <span class="field-hint">例：20 = 下浮20%</span>
+              </label>
+              <div class="input-group">
+                <input id="downPctInput" class="num" type="number" inputmode="decimal" autocomplete="off" enterkeyhint="done" step="0.5" min="0" max="99" value="20" />
+                <div class="input-addon">%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-top">
+              <span>拖动滑块微调计取比例</span>
+              <strong class="num" id="sliderReadout">按 80% 计取（8 折 / 下浮 20%）</strong>
+            </div>
+            <input id="pctSlider" type="range" min="10" max="100" step="1" value="80" />
+            <div class="slider-ticks num">
+              <span>1折(10%)</span>
+              <span>3折</span>
+              <span>5折</span>
+              <span>7折</span>
+              <span>8折</span>
+              <span>9折</span>
+              <span>原价(100%)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Results & Breakdown -->
+    <div class="col-stack">
+
+      <!-- Hero KPI Card -->
+      <section class="hero-card" id="resultHero">
+        <div class="hero-top">
+          <span class="hero-label">折后最终咨询费</span>
+          <div>
+            <span class="hero-badge" id="heroDiscountTag">8折 · 下浮20%</span>
+            <span class="floor-alert" id="heroFloorBadge" style="display:none;">已触发2000元保底</span>
+          </div>
+        </div>
+        <div class="hero-amount num">
+          <span id="finalFeeDisplay">54,478.11</span><span class="unit">元</span>
+        </div>
+        <div class="hero-chinese" id="finalFeeChinese">人民币大写：伍万肆仟肆佰柒拾捌元壹角壹分</div>
+
+        <div class="hero-kpis">
+          <div class="kpi-item">
+            <div class="kpi-title">742基础费用（折前）</div>
+            <div class="kpi-val num" id="baseFeeDisplay">68,097.64 元</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-title">下浮优惠金额</div>
+            <div class="kpi-val num" id="savedDisplay">-13,619.53 元</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-title" id="effRateTitle">综合等效费率</div>
+            <div class="kpi-val num" id="effRateDisplay">2.849 ‰</div>
+          </div>
+        </div>
+
+        <div class="hero-actions no-print">
+          <button type="button" class="btn btn-white" id="btnAddToList">+ 加入汇总清单</button>
+          <button type="button" class="btn btn-ghost-light" id="btnCopyInline">复制结果明细</button>
+        </div>
+      </section>
+
+      <!-- Tier Breakdown Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">分档累进计算明细</h2>
+          <span class="header-tag" id="breakdownTag">工程结算编制</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>收费档次</th>
+                <th class="right" id="thBase">本档计费基数(元)</th>
+                <th class="center">费率</th>
+                <th class="right">本档基础费(元)</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+            <tfoot id="breakdownFoot"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Multi-item Summary Workbench -->
+  <section class="card summary-section">
+    <div class="card-header">
+      <h2 class="card-title">多项目组合汇总清单 <span class="pill-mini num" id="listCountPill">0 项</span></h2>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+        <button type="button" class="btn" id="btnCopySummary">复制汇总文本</button>
+        <button type="button" class="btn btn-primary" id="btnExportCsv">导出 CSV</button>
+        <button type="button" class="btn btn-danger-soft" id="btnClearList">清空清单</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="summaryTableWrap">
+      <div class="empty-state" id="summaryEmpty">暂无汇总记录。完成单笔测算后点击上方 <strong>“+ 加入汇总清单”</strong>，即可组合多阶段/多单项造价咨询费并自动求和。</div>
+      <table id="summaryTable" style="display:none;">
+        <thead>
+          <tr>
+            <th style="width:42px;" class="center">#</th>
+            <th>项目 / 备注</th>
+            <th>服务类型</th>
+            <th class="right">计费基数</th>
+            <th class="center">折扣</th>
+            <th class="right">742基础费(元)</th>
+            <th class="right">折后费用(元)</th>
+            <th class="center no-print" style="width:68px;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+        <tfoot id="summaryFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Collapsible Reference Table -->
+  <section class="card ref-section no-print">
+    <button type="button" class="ref-toggle" id="refToggle">
+      <span>粤价函〔2011〕742号 · 全12项收费费率速查表（点击展开 / 收起）</span>
+      <span id="refArrow">▾</span>
+    </button>
+    <div class="ref-body" id="refBody">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>服务类型</th>
+              <th>计费基数</th>
+              <th class="right">100万以下</th>
+              <th class="right">100-500万</th>
+              <th class="right">500-1000万</th>
+              <th class="right">1000-5000万</th>
+              <th class="right">5000万-1亿</th>
+              <th class="right">1亿以上</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody"></tbody>
+        </table>
+      </div>
+      <div class="ref-notes">
+        <strong>文件附注要点：</strong>
+        <ol>
+          <li>表列标准为原广东省物价局规定的<strong>最高收费标准</strong>，委托双方可在最高标准范围内协商下浮。</li>
+          <li>造价咨询服务收费采用<strong>差额定率分档累进</strong>计算；单项咨询费计算不足 <strong>2,000 元</strong> 的，按 2,000 元收取。</li>
+          <li>工程主材无论是否计入工程造价，均应计入取费基数；合同包干价加签证项目，包干价部分应一并计入取费基数。</li>
+          <li>工程预算、工程结算的编制或审核收费标准<strong>不包含钢筋及预埋件计算</strong>，如需另计按 12 元/吨执行。</li>
+          <li>施工阶段全过程造价控制费率<strong>不包含派驻现场人员费用</strong>；现阶段造价咨询服务收费已实行市场调节价，742 号文多作行业重要计费参考依据。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-bar">
+  <span>依据：《关于调整我省建设工程造价咨询服务收费的复函》（粤价函〔2011〕742号）</span>
+  <span>提示：计算结果保留两位小数（内部采用全精度累进后四舍五入），请以正式合同约定口径为准。</span>
+</footer>
+
+<div class="mobile-dock no-print" id="mobileDock">
+  <div class="dock-info">
+    <div class="dock-label" id="dockMeta">折前 68,097.64 · 8折</div>
+    <div class="dock-amount num"><span id="dockFinalFee">54,478.11</span><span class="unit">元</span></div>
+  </div>
+  <div class="dock-actions">
+    <button type="button" class="dock-btn" id="btnDockJump">看明细</button>
+    <button type="button" class="dock-btn primary" id="btnDockAdd">+ 汇总</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STD_TIERS = [
+    { label: "100万元以下（含100万）", short: "≤100万", min: 0, max: 1e6 },
+    { label: "100万～500万元部分", short: "100-500万", min: 1e6, max: 5e6 },
+    { label: "500万～1000万元部分", short: "500-1000万", min: 5e6, max: 1e7 },
+    { label: "1000万～5000万元部分", short: "1000-5000万", min: 1e7, max: 5e7 },
+    { label: "5000万～1亿元部分", short: "5000万-1亿", min: 5e7, max: 1e8 },
+    { label: "1亿元以上部分", short: ">1亿", min: 1e8, max: Infinity }
+  ];
+
+  var DISPUTE_DIFF_TIERS = [
+    { label: "1000万元以下（含1000万）", short: "≤1000万", min: 0, max: 1e7 },
+    { label: "1000万元以上部分", short: ">1000万", min: 1e7, max: Infinity }
+  ];
+
+  var SERVICES = [
+    {
+      id: "settlement_prep",
+      group: "结算类服务",
+      name: "工程结算编制",
+      baseName: "结算价",
+      amountTitle: "工程费 / 结算价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [4.5, 4.0, 3.5, 3.3, 3.0, 2.5],
+      rateSummary: "4.5‰ → 2.5‰",
+      note: "依据竣工图等竣工资料编制工程结算书；不含钢筋及预埋件计算，如需另计可单独加入“钢筋及预埋件计算”。"
+    },
+    {
+      id: "settlement_audit",
+      group: "结算类服务",
+      name: "工程结算审核",
+      baseName: "送审结算价",
+      amountTitle: "送审结算价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [2.8, 2.5, 2.2, 1.6, 1.3, 1.0],
+      hasAuditBenefit: true,
+      rateSummary: "2.8‰ → 1.0‰ + 效益",
+      note: "总收费 = 基本收费 + 效益收费；效益收费参考按 (|核减额| + |核增额|) × 5% 计取。可在下方选择折扣作用于总费用或仅基本费。"
+    },
+    {
+      id: "budget_boq",
+      group: "预算 / 清单类服务",
+      name: "工程量清单编制/审核（清单计价）",
+      baseName: "预算造价/招标控制价",
+      amountTitle: "预算造价 / 招标控制价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [3.0, 2.5, 2.4, 2.2, 2.0, 1.8],
+      rateSummary: "3.0‰ → 1.8‰",
+      note: "清单计价模式下单独编制或审核工程量清单；不含钢筋及预埋件计算。"
+    },
+    {
+      id: "budget_quote",
+      group: "预算 / 清单类服务",
+      name: "预算造价/报价编制/审核（清单计价）",
+      baseName: "预算造价/招标控制价/投标报价",
+      amountTitle: "预算造价 / 控制价 / 报价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [1.8, 1.6, 1.4, 1.2, 0.9, 0.8],
+      rateSummary: "1.8‰ → 0.8‰",
+      note: "清单计价模式下单独编制或审核工程量清单报价（招标控制价/投标报价）。"
+    },
+    {
+      id: "budget_boq_and_quote",
+      group: "预算 / 清单类服务",
+      name: "清单+预算造价合编/合审（清单计价）",
+      baseName: "预算造价/招标控制价",
+      amountTitle: "预算造价 / 招标控制价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [4.8, 4.1, 3.8, 3.4, 2.9, 2.6],
+      rateSummary: "4.8‰ → 2.6‰",
+      note: "清单与预算造价两项标准叠加（工程量清单 + 综合单价报价合并编制或审核）；不含钢筋及预埋件计算。"
+    },
+    {
+      id: "budget_quota",
+      group: "预算 / 清单类服务",
+      name: "预算造价编制/审核（定额计价）",
+      baseName: "预算造价/招标控制价/投标报价",
+      amountTitle: "预算造价 / 控制价 / 报价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [3.5, 3.0, 2.8, 2.7, 2.4, 2.0],
+      rateSummary: "3.5‰ → 2.0‰",
+      note: "采用定额计价法依据施工图编制或审核工程预算；不含钢筋及预埋件计算。"
+    },
+    {
+      id: "estimate",
+      group: "前期与全过程控制",
+      name: "投资估算编制/审核",
+      baseName: "估算价",
+      amountTitle: "估算价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [1.3, 1.1, 0.9, 0.7, 0.5, 0.4],
+      rateSummary: "1.3‰ → 0.4‰",
+      note: "依据可行性研究方案出具投资估算报告或审核报告，以估算价为计费基数。"
+    },
+    {
+      id: "prelim_budget",
+      group: "前期与全过程控制",
+      name: "工程概算编制/审核",
+      baseName: "概算价",
+      amountTitle: "概算价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [2.0, 1.8, 1.6, 1.3, 1.2, 1.1],
+      rateSummary: "2.0‰ → 1.1‰",
+      note: "依据初步设计图纸计算或复核工程量，出具概算书或审核报告。"
+    },
+    {
+      id: "whole_process",
+      group: "前期与全过程控制",
+      name: "施工阶段全过程造价控制",
+      baseName: "概算价",
+      amountTitle: "概算价",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [12.0, 11.0, 10.0, 9.0, 8.0, 7.0],
+      rateSummary: "12.0‰ → 7.0‰",
+      note: "从工程量清单编制开始至工程结算审核结束的全过程造价咨询服务；不含派驻现场人员费用。"
+    },
+    {
+      id: "dispute_single",
+      group: "鉴证与专项计算",
+      name: "造价纠纷鉴证（单方/无造价）",
+      baseName: "鉴证后标的额",
+      amountTitle: "鉴证后标的额",
+      mode: "tiered",
+      tiers: STD_TIERS,
+      rates: [12.0, 10.0, 8.0, 7.0, 6.0, 5.0],
+      rateSummary: "12.0‰ → 5.0‰",
+      note: "适用于原被告单方有造价或双方均无造价的情况，以鉴证后标的额为基数差额定率累进计费。"
+    },
+    {
+      id: "dispute_diff",
+      group: "鉴证与专项计算",
+      name: "造价纠纷鉴证（双方争议差额）",
+      baseName: "争议差额",
+      amountTitle: "双方争议差额",
+      mode: "tiered",
+      tiers: DISPUTE_DIFF_TIERS,
+      rates: [50.0, 40.0],
+      displayPercent: true,
+      rateSummary: "5% / 4%",
+      note: "适用于双方各有造价（存在争议差额）的情况：1000万元以下（含）按 5% 收取，1000万元以上部分按 4% 收取。"
+    },
+    {
+      id: "rebar",
+      group: "鉴证与专项计算",
+      name: "钢筋及预埋件计算（专项）",
+      baseName: "实际钢筋/预埋件重量",
+      amountTitle: "钢筋 / 预埋件实际重量",
+      mode: "unit",
+      unit: "吨",
+      unitRate: 12,
+      rateSummary: "12 元/吨",
+      note: "按实际计算并经审核的钢筋及预埋件重量以 12 元/吨 计取（可与预算/结算服务叠加加入汇总清单）。"
+    }
+  ];
+
+  var STORAGE_KEY = "gd742_workbench_items_v1";
+  var isWeChat = /MicroMessenger/i.test(navigator.userAgent || "");
+
+  var state = {
+    serviceId: "settlement_prep",
+    unit: "yuan",        // "yuan" | "wan"
+    amountRaw: 19120495.99,
+    discountPct: 80,     // 80 means 8折 (×0.8)
+    useFloor: true,
+    reduction: 0,
+    addition: 0,
+    benefitRatePct: 5,
+    discountScope: "all", // "all" | "basic"
+    items: loadItems()
+  };
+
+  function loadItems() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveItems() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+    } catch (e) {
+      // Ignore storage quota or private mode issues
+    }
+  }
+
+  function getService(id) {
+    for (var i = 0; i < SERVICES.length; i++) {
+      if (SERVICES[i].id === id) return SERVICES[i];
+    }
+    return SERVICES[0];
+  }
+
+  function round2(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function fmtMoney(n) {
+    if (!isFinite(n)) return "0.00";
+    return n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtBase(n, service) {
+    if (!isFinite(n)) return "0.00";
+    if (service.mode === "unit") {
+      return n.toLocaleString("zh-CN", { maximumFractionDigits: 3 }) + " 吨";
+    }
+    return fmtMoney(n) + " 元";
+  }
+
+  function fmtZhe(pct) {
+    var zhe = pct / 10;
+    if (Math.abs(pct - 100) < 1e-6) return "不打折";
+    var s = Number(zhe.toFixed(2)).toString();
+    return s + " 折";
+  }
+
+  function rmbToChinese(amount) {
+    if (!isFinite(amount) || amount < 0) return "—";
+    var cents = Math.round((amount + Number.EPSILON) * 100);
+    if (cents === 0) return "零元整";
+
+    var cnNums = ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"];
+    var cnIntRadice = ["", "拾", "佰", "仟"];
+    var cnIntUnits = ["", "万", "亿", "兆"];
+
+    var integerNum = Math.floor(cents / 100).toString();
+    var decimalPart = cents % 100;
+    var jiao = Math.floor(decimalPart / 10);
+    var fen = decimalPart % 10;
+
+    var chineseStr = "";
+    if (integerNum !== "0") {
+      var zeroCount = 0;
+      var len = integerNum.length;
+      for (var i = 0; i < len; i++) {
+        var n = parseInt(integerNum.charAt(i), 10);
+        var p = len - i - 1;
+        var q = Math.floor(p / 4);
+        var m = p % 4;
+        if (n === 0) {
+          zeroCount++;
+        } else {
+          if (zeroCount > 0) chineseStr += cnNums[0];
+          zeroCount = 0;
+          chineseStr += cnNums[n] + cnIntRadice[m];
+        }
+        if (m === 0 && zeroCount < 4) {
+          chineseStr += cnIntUnits[q];
+        }
+      }
+      chineseStr += "元";
+    }
+
+    if (jiao === 0 && fen === 0) {
+      chineseStr += "整";
+    } else {
+      if (jiao > 0) {
+        chineseStr += cnNums[jiao] + "角";
+      } else if (integerNum !== "0" && fen > 0) {
+        chineseStr += "零";
+      }
+      if (fen > 0) {
+        chineseStr += cnNums[fen] + "分";
+      }
+    }
+    return chineseStr;
+  }
+
+  function calculate(cfg) {
+    var svc = getService(cfg.serviceId);
+    var baseValue = Math.max(0, Number(cfg.amountRaw) || 0);
+    var discountFactor = Math.max(0, Math.min(1, (Number(cfg.discountPct) || 0) / 100));
+    var rows = [];
+    var rawBasic = 0;
+
+    if (svc.mode === "unit") {
+      rawBasic = baseValue * svc.unitRate;
+      rows.push({
+        label: "按实际重量计费（" + svc.unitRate + " 元/" + svc.unit + "）",
+        slice: baseValue,
+        rateText: svc.unitRate + " 元/" + svc.unit,
+        fee: rawBasic,
+        active: baseValue > 0
+      });
+    } else {
+      for (var i = 0; i < svc.tiers.length; i++) {
+        var tier = svc.tiers[i];
+        var slice = 0;
+        if (baseValue > tier.min) {
+          slice = Math.min(baseValue, tier.max) - tier.min;
+        }
+        var ratePerMille = svc.rates[i];
+        var fee = slice * (ratePerMille / 1000);
+        rawBasic += fee;
+        rows.push({
+          label: tier.label,
+          slice: slice,
+          rateText: svc.displayPercent
+            ? (ratePerMille / 10).toFixed(ratePerMille % 10 === 0 ? 0 : 1) + "%"
+            : ratePerMille.toFixed(1) + "‰",
+          fee: fee,
+          active: slice > 0
+        });
+      }
+    }
+
+    var floorApplied = Boolean(cfg.useFloor && rawBasic > 0 && rawBasic < 2000);
+    var basicFee = floorApplied ? 2000 : rawBasic;
+
+    var benefitFee = 0;
+    var benefitBase = 0;
+    if (svc.hasAuditBenefit) {
+      benefitBase = Math.abs(Number(cfg.reduction) || 0) + Math.abs(Number(cfg.addition) || 0);
+      var bRate = Math.max(0, Number(cfg.benefitRatePct) || 0) / 100;
+      benefitFee = benefitBase * bRate;
+    }
+
+    var totalBaseFee = basicFee + benefitFee;
+    var finalFee = (svc.hasAuditBenefit && cfg.discountScope === "basic")
+      ? (basicFee * discountFactor + benefitFee)
+      : (totalBaseFee * discountFactor);
+
+    var savedFee = totalBaseFee - finalFee;
+    var effRate = (baseValue > 0 && svc.mode !== "unit")
+      ? (finalFee / baseValue) * 1000
+      : (baseValue > 0 && svc.mode === "unit" ? finalFee / baseValue : 0);
+
+    return {
+      service: svc,
+      baseValue: baseValue,
+      rows: rows,
+      rawBasic: rawBasic,
+      floorApplied: floorApplied,
+      basicFee: basicFee,
+      benefitBase: benefitBase,
+      benefitFee: benefitFee,
+      totalBaseFee: totalBaseFee,
+      discountFactor: discountFactor,
+      discountPct: discountFactor * 100,
+      finalFee: finalFee,
+      savedFee: savedFee,
+      effRate: effRate
+    };
+  }
+
+  /* DOM refs */
+  var elServiceContainer = document.getElementById("serviceContainer");
+  var elSelectedServiceTag = document.getElementById("selectedServiceTag");
+  var elServiceNoteText = document.getElementById("serviceNoteText");
+  var elBaseLabelTag = document.getElementById("baseLabelTag");
+  var elAmountFieldTitle = document.getElementById("amountFieldTitle");
+  var elAmountInput = document.getElementById("amountInput");
+  var elConvertedHint = document.getElementById("convertedHint");
+  var elUnitSwitch = document.getElementById("unitSwitch");
+  var elRebarUnitAddon = document.getElementById("rebarUnitAddon");
+  var elProjectName = document.getElementById("projectName");
+  var elFloorToggle = document.getElementById("floorToggle");
+  var elFloorStatePill = document.getElementById("floorStatePill");
+
+  var elAuditBox = document.getElementById("auditBox");
+  var elReductionInput = document.getElementById("reductionInput");
+  var elAdditionInput = document.getElementById("additionInput");
+  var elBenefitRateInput = document.getElementById("benefitRateInput");
+  var elBenefitPreview = document.getElementById("benefitPreview");
+  var elDiscountScopePills = document.getElementById("discountScopePills");
+
+  var elPresetGrid = document.getElementById("presetGrid");
+  var elZheInput = document.getElementById("zheInput");
+  var elDownPctInput = document.getElementById("downPctInput");
+  var elPctSlider = document.getElementById("pctSlider");
+  var elSliderReadout = document.getElementById("sliderReadout");
+  var elDiscountBadge = document.getElementById("discountBadge");
+
+  var elHeroDiscountTag = document.getElementById("heroDiscountTag");
+  var elHeroFloorBadge = document.getElementById("heroFloorBadge");
+  var elFinalFeeDisplay = document.getElementById("finalFeeDisplay");
+  var elFinalFeeChinese = document.getElementById("finalFeeChinese");
+  var elBaseFeeDisplay = document.getElementById("baseFeeDisplay");
+  var elSavedDisplay = document.getElementById("savedDisplay");
+  var elEffRateTitle = document.getElementById("effRateTitle");
+  var elEffRateDisplay = document.getElementById("effRateDisplay");
+  var elDockFinalFee = document.getElementById("dockFinalFee");
+  var elDockMeta = document.getElementById("dockMeta");
+
+  var elBreakdownTag = document.getElementById("breakdownTag");
+  var elThBase = document.getElementById("thBase");
+  var elBreakdownBody = document.getElementById("breakdownBody");
+  var elBreakdownFoot = document.getElementById("breakdownFoot");
+
+  var elListCountPill = document.getElementById("listCountPill");
+  var elSummaryEmpty = document.getElementById("summaryEmpty");
+  var elSummaryTable = document.getElementById("summaryTable");
+  var elSummaryBody = document.getElementById("summaryBody");
+  var elSummaryFoot = document.getElementById("summaryFoot");
+
+  var elRefToggle = document.getElementById("refToggle");
+  var elRefBody = document.getElementById("refBody");
+  var elRefArrow = document.getElementById("refArrow");
+  var elRefTableBody = document.getElementById("refTableBody");
+  var elToast = document.getElementById("toast");
+
+  var toastTimer = null;
+  function showToast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      elToast.classList.remove("show");
+    }, 2200);
+  }
+
+  /* Render Service Cards */
+  function renderServices() {
+    var groups = [];
+    var groupMap = {};
+    SERVICES.forEach(function (svc) {
+      if (!groupMap[svc.group]) {
+        groupMap[svc.group] = [];
+        groups.push(svc.group);
+      }
+      groupMap[svc.group].push(svc);
+    });
+
+    elServiceContainer.innerHTML = "";
+    groups.forEach(function (gName) {
+      var wrap = document.createElement("div");
+      wrap.className = "service-group";
+
+      var label = document.createElement("div");
+      label.className = "group-label";
+      label.textContent = gName;
+      wrap.appendChild(label);
+
+      var grid = document.createElement("div");
+      grid.className = "service-grid";
+
+      groupMap[gName].forEach(function (svc) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "service-card" + (svc.id === state.serviceId ? " active" : "");
+        btn.setAttribute("data-service", svc.id);
+        btn.innerHTML =
+          '<div class="sc-top">' +
+            '<span class="sc-name">' + svc.name + '</span>' +
+            '<span class="sc-check">✓</span>' +
+          '</div>' +
+          '<div class="sc-meta">' +
+            '<span class="sc-rate num">' + svc.rateSummary + '</span>' +
+            '<span>基数：' + svc.baseName + '</span>' +
+          '</div>';
+        btn.addEventListener("click", function () {
+          selectService(svc.id);
+        });
+        grid.appendChild(btn);
+      });
+
+      wrap.appendChild(grid);
+      elServiceContainer.appendChild(wrap);
+    });
+  }
+
+  function selectService(id) {
+    var prevSvc = getService(state.serviceId);
+    var nextSvc = getService(id);
+    state.serviceId = id;
+
+    if (prevSvc.mode !== nextSvc.mode) {
+      if (nextSvc.mode === "unit") {
+        state.amountRaw = 500;
+        elAmountInput.value = "500";
+      } else {
+        state.amountRaw = 19120495.99;
+        syncAmountInputDisplay();
+      }
+    }
+
+    var cards = elServiceContainer.querySelectorAll(".service-card");
+    for (var i = 0; i < cards.length; i++) {
+      var sid = cards[i].getAttribute("data-service");
+      cards[i].classList.toggle("active", sid === id);
+    }
+
+    update();
+  }
+
+  function syncAmountInputDisplay() {
+    var svc = getService(state.serviceId);
+    if (svc.mode === "unit") {
+      elAmountInput.value = state.amountRaw ? String(state.amountRaw) : "";
+      return;
+    }
+    if (state.unit === "wan") {
+      var wan = state.amountRaw / 10000;
+      elAmountInput.value = wan ? String(Number(wan.toFixed(6))) : "";
+    } else {
+      elAmountInput.value = state.amountRaw ? String(Number(state.amountRaw.toFixed(2))) : "";
+    }
+  }
+
+  function syncDiscountControls(pct) {
+    var clamped = Math.max(1, Math.min(100, Number(pct) || 0));
+    state.discountPct = clamped;
+
+    var downPct = 100 - clamped;
+    var zhe = clamped / 10;
+
+    if (document.activeElement !== elZheInput) {
+      elZheInput.value = Number(zhe.toFixed(2));
+    }
+    if (document.activeElement !== elDownPctInput) {
+      elDownPctInput.value = Number(downPct.toFixed(2));
+    }
+    elPctSlider.value = String(Math.round(Math.max(10, Math.min(100, clamped))));
+
+    var presets = elPresetGrid.querySelectorAll(".preset-btn");
+    for (var i = 0; i < presets.length; i++) {
+      var p = Number(presets[i].getAttribute("data-pct"));
+      presets[i].classList.toggle("active", Math.abs(p - clamped) < 0.01);
+    }
+  }
+
+  /* Render Reference Table */
+  function renderReferenceTable() {
+    elRefTableBody.innerHTML = "";
+    SERVICES.forEach(function (svc) {
+      var tr = document.createElement("tr");
+      if (svc.mode === "unit") {
+        tr.innerHTML =
+          '<td><strong>' + svc.name + '</strong></td>' +
+          '<td>' + svc.baseName + '</td>' +
+          '<td colspan="6" class="center num">' + svc.unitRate + ' 元/' + svc.unit + '（按实际使用量计取）</td>';
+      } else if (svc.id === "dispute_diff") {
+        tr.innerHTML =
+          '<td><strong>' + svc.name + '</strong></td>' +
+          '<td>' + svc.baseName + '</td>' +
+          '<td colspan="3" class="center num">1000万以下（含）：<strong>5%</strong></td>' +
+          '<td colspan="3" class="center num">1000万以上：<strong>4%</strong></td>';
+      } else {
+        tr.innerHTML =
+          '<td><strong>' + svc.name + '</strong></td>' +
+          '<td>' + svc.baseName + '</td>' +
+          svc.rates.map(function (r) {
+            return '<td class="right num">' + r.toFixed(1) + '‰</td>';
+          }).join("");
+      }
+      elRefTableBody.appendChild(tr);
+    });
+  }
+
+  /* Main Update */
+  function update() {
+    var res = calculate(state);
+    var svc = res.service;
+
+    elSelectedServiceTag.textContent = svc.name;
+    elBreakdownTag.textContent = svc.name;
+    elServiceNoteText.textContent = svc.note;
+    elBaseLabelTag.textContent = "计费基数：" + svc.baseName;
+    elAmountFieldTitle.textContent = svc.amountTitle;
+
+    if (svc.mode === "unit") {
+      elUnitSwitch.style.display = "none";
+      elRebarUnitAddon.style.display = "flex";
+      elThBase.textContent = "本项工程量(吨)";
+      elConvertedHint.textContent = "单价 " + svc.unitRate + " 元/吨";
+    } else {
+      elUnitSwitch.style.display = "flex";
+      elRebarUnitAddon.style.display = "none";
+      elThBase.textContent = "本档计费基数(元)";
+      if (state.unit === "wan") {
+        elConvertedHint.textContent = "折合 " + fmtMoney(res.baseValue) + " 元";
+      } else {
+        elConvertedHint.textContent = "折合 " + (res.baseValue / 10000).toLocaleString("zh-CN", { maximumFractionDigits: 4 }) + " 万元";
+      }
+    }
+
+    elAuditBox.style.display = svc.hasAuditBenefit ? "block" : "none";
+    if (svc.hasAuditBenefit) {
+      elBenefitPreview.textContent = fmtMoney(res.benefitFee) + " 元";
+    }
+
+    elFloorStatePill.textContent = state.useFloor ? (res.floorApplied ? "已触发保底" : "已启用") : "未启用";
+    elFloorStatePill.className = "pill-mini " + (state.useFloor ? (res.floorApplied ? "pill-warn" : "pill-ok") : "");
+
+    var downPctText = Number((100 - res.discountPct).toFixed(2));
+    var zheLabel = fmtZhe(res.discountPct);
+    var discountDesc = Math.abs(res.discountPct - 100) < 0.01
+      ? "不打折（100%）"
+      : (zheLabel + "（下浮 " + downPctText + "%）");
+
+    elDiscountBadge.textContent = discountDesc;
+    elSliderReadout.textContent = "按 " + Number(res.discountPct.toFixed(2)) + "% 计取（" + zheLabel + " / 下浮 " + downPctText + "%）";
+    elHeroDiscountTag.textContent = Math.abs(res.discountPct - 100) < 0.01 ? "原价 100%" : (zheLabel + " · 下浮" + downPctText + "%");
+    elHeroFloorBadge.style.display = res.floorApplied ? "inline-flex" : "none";
+
+    var roundedBase = round2(res.totalBaseFee);
+    var roundedFinal = round2(res.finalFee);
+    var roundedSaved = round2(roundedBase - roundedFinal);
+
+    elFinalFeeDisplay.textContent = fmtMoney(roundedFinal);
+    elFinalFeeChinese.textContent = "人民币大写：" + rmbToChinese(roundedFinal);
+    elBaseFeeDisplay.textContent = fmtMoney(roundedBase) + " 元";
+    elSavedDisplay.textContent = (roundedSaved > 0 ? "-" : "") + fmtMoney(roundedSaved) + " 元";
+    if (elDockFinalFee) elDockFinalFee.textContent = fmtMoney(roundedFinal);
+    if (elDockMeta) elDockMeta.textContent = "折前 " + fmtMoney(roundedBase) + " · " + (Math.abs(res.discountPct - 100) < 0.01 ? "原价" : zheLabel);
+
+    if (svc.mode === "unit") {
+      elEffRateTitle.textContent = "折后等效单价";
+      elEffRateDisplay.textContent = res.effRate.toFixed(2) + " 元/吨";
+    } else {
+      elEffRateTitle.textContent = "综合等效费率";
+      elEffRateDisplay.textContent = res.effRate.toFixed(3) + " ‰";
+    }
+
+    // Breakdown table body
+    elBreakdownBody.innerHTML = "";
+    res.rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.className = r.active ? "tier-active" : "tier-idle";
+      var sliceStr = svc.mode === "unit"
+        ? r.slice.toLocaleString("zh-CN", { maximumFractionDigits: 3 })
+        : fmtMoney(r.slice);
+      tr.innerHTML =
+        '<td><span class="tier-dot"></span>' + r.label + '</td>' +
+        '<td class="right num">' + (r.active ? sliceStr : "0.00") + '</td>' +
+        '<td class="center num">' + r.rateText + '</td>' +
+        '<td class="right num">' + fmtMoney(r.fee) + '</td>';
+      elBreakdownBody.appendChild(tr);
+    });
+
+    if (res.floorApplied) {
+      var floorTr = document.createElement("tr");
+      floorTr.className = "tier-active";
+      floorTr.innerHTML =
+        '<td><span class="tier-dot"></span>最低收费保底补差（原始 ' + fmtMoney(res.rawBasic) + ' 元）</td>' +
+        '<td class="right num">—</td>' +
+        '<td class="center">保底条款</td>' +
+        '<td class="right num">+' + fmtMoney(2000 - res.rawBasic) + '</td>';
+      elBreakdownBody.appendChild(floorTr);
+    }
+
+    if (svc.hasAuditBenefit && res.benefitBase > 0) {
+      var bTr = document.createElement("tr");
+      bTr.className = "tier-active";
+      bTr.innerHTML =
+        '<td><span class="tier-dot"></span>效益收费（|核减|+|核增|）</td>' +
+        '<td class="right num">' + fmtMoney(res.benefitBase) + '</td>' +
+        '<td class="center num">' + Number(state.benefitRatePct.toFixed(2)) + '%</td>' +
+        '<td class="right num">' + fmtMoney(res.benefitFee) + '</td>';
+      elBreakdownBody.appendChild(bTr);
+    }
+
+    var scopeNote = (svc.hasAuditBenefit && state.discountScope === "basic")
+      ? "（仅基本费按 " + zheLabel + "）"
+      : ("（× " + Number(res.discountFactor.toFixed(4)) + "）");
+
+    elBreakdownFoot.innerHTML =
+      '<tr>' +
+        '<td colspan="3">742 标准基础费用合计（折前）</td>' +
+        '<td class="right num">' + fmtMoney(roundedBase) + '</td>' +
+      '</tr>' +
+      '<tr class="final-row">' +
+        '<td colspan="3">折后最终实收费用 ' + scopeNote + '</td>' +
+        '<td class="right num">' + fmtMoney(roundedFinal) + '</td>' +
+      '</tr>';
+  }
+
+  /* Summary List */
+  function renderSummaryList() {
+    elListCountPill.textContent = state.items.length + " 项";
+    if (state.items.length === 0) {
+      elSummaryEmpty.style.display = "block";
+      elSummaryTable.style.display = "none";
+      return;
+    }
+    elSummaryEmpty.style.display = "none";
+    elSummaryTable.style.display = "table";
+
+    elSummaryBody.innerHTML = "";
+    var sumBase = 0;
+    var sumFinal = 0;
+
+    state.items.forEach(function (it, idx) {
+      sumBase += it.baseFee;
+      sumFinal += it.finalFee;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td class="center num">' + (idx + 1) + '</td>' +
+        '<td>' + escapeHtml(it.project || "未命名项目") + (it.floorApplied ? ' <span class="pill-mini pill-warn">保底</span>' : "") + '</td>' +
+        '<td>' + escapeHtml(it.serviceName) + '</td>' +
+        '<td class="right num">' + escapeHtml(it.baseText) + '</td>' +
+        '<td class="center num">' + escapeHtml(it.discountText) + '</td>' +
+        '<td class="right num">' + fmtMoney(it.baseFee) + '</td>' +
+        '<td class="right num" style="font-weight:700; color:var(--primary-deep);">' + fmtMoney(it.finalFee) + '</td>' +
+        '<td class="center no-print"><button type="button" class="btn btn-danger-soft" data-del="' + idx + '">删除</button></td>';
+      elSummaryBody.appendChild(tr);
+    });
+
+    var delBtns = elSummaryBody.querySelectorAll("[data-del]");
+    for (var i = 0; i < delBtns.length; i++) {
+      delBtns[i].addEventListener("click", function () {
+        var idx = Number(this.getAttribute("data-del"));
+        state.items.splice(idx, 1);
+        saveItems();
+        renderSummaryList();
+      });
+    }
+
+    elSummaryFoot.innerHTML =
+      '<tr class="final-row">' +
+        '<td colspan="5">汇总合计（共 ' + state.items.length + ' 项）· 大写：' + rmbToChinese(round2(sumFinal)) + '</td>' +
+        '<td class="right num">' + fmtMoney(round2(sumBase)) + '</td>' +
+        '<td class="right num">' + fmtMoney(round2(sumFinal)) + '</td>' +
+        '<td class="no-print"></td>' +
+      '</tr>';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildCalculationText() {
+    var res = calculate(state);
+    var svc = res.service;
+    var proj = elProjectName.value.trim();
+    var lines = [];
+    lines.push("【粤价函〔2011〕742号 · 造价咨询费计算书】");
+    if (proj) lines.push("项目名称：" + proj);
+    lines.push("服务类型：" + svc.name);
+    lines.push("计费基数（" + svc.baseName + "）：" + fmtBase(res.baseValue, svc));
+    lines.push("折扣设置：" + fmtZhe(res.discountPct) + "（下浮 " + Number((100 - res.discountPct).toFixed(2)) + "%）");
+    lines.push("----------------------------------------");
+    res.rows.forEach(function (r) {
+      if (r.active) {
+        var sliceStr = svc.mode === "unit" ? (r.slice + " 吨") : (fmtMoney(r.slice) + " 元");
+        lines.push("· " + r.label + "：" + sliceStr + " × " + r.rateText + " = " + fmtMoney(r.fee) + " 元");
+      }
+    });
+    if (res.floorApplied) {
+      lines.push("· 最低收费保底：原始 " + fmtMoney(res.rawBasic) + " 元，按 2,000.00 元保底补差");
+    }
+    if (svc.hasAuditBenefit && res.benefitBase > 0) {
+      lines.push("· 效益收费：(" + fmtMoney(Math.abs(state.reduction)) + " + " + fmtMoney(Math.abs(state.addition)) + ") × " + state.benefitRatePct + "% = " + fmtMoney(res.benefitFee) + " 元");
+    }
+    lines.push("----------------------------------------");
+    lines.push("742标准基础费（折前）：" + fmtMoney(round2(res.totalBaseFee)) + " 元");
+    lines.push("下浮优惠金额：" + fmtMoney(round2(res.totalBaseFee - round2(res.finalFee))) + " 元");
+    lines.push("折后最终咨询费：" + fmtMoney(round2(res.finalFee)) + " 元");
+    lines.push("人民币大写：" + rmbToChinese(round2(res.finalFee)));
+    return lines.join("\n");
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(successMsg);
+      }).catch(function () {
+        fallbackCopy(text, successMsg);
+      });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.contentEditable = "true";
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      ta.setSelectionRange(0, text.length);
+    } catch (e) {}
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (e) {
+      showToast("复制失败，请手动选取复制");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* Bind Events */
+  elAmountInput.addEventListener("input", function () {
+    var svc = getService(state.serviceId);
+    var v = parseFloat(this.value);
+    if (isNaN(v) || v < 0) v = 0;
+    state.amountRaw = (svc.mode !== "unit" && state.unit === "wan") ? v * 10000 : v;
+    update();
+  });
+
+  elUnitSwitch.addEventListener("click", function (e) {
+    var btn = e.target.closest(".unit-btn");
+    if (!btn) return;
+    var nextUnit = btn.getAttribute("data-unit");
+    if (nextUnit === state.unit) return;
+    state.unit = nextUnit;
+    var btns = elUnitSwitch.querySelectorAll(".unit-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-unit") === nextUnit);
+    }
+    syncAmountInputDisplay();
+    update();
+  });
+
+  elFloorToggle.addEventListener("change", function () {
+    state.useFloor = this.checked;
+    update();
+  });
+
+  elReductionInput.addEventListener("input", function () {
+    state.reduction = Math.max(0, parseFloat(this.value) || 0);
+    update();
+  });
+
+  elAdditionInput.addEventListener("input", function () {
+    state.addition = Math.max(0, parseFloat(this.value) || 0);
+    update();
+  });
+
+  elBenefitRateInput.addEventListener("input", function () {
+    state.benefitRatePct = Math.max(0, Math.min(100, parseFloat(this.value) || 0));
+    update();
+  });
+
+  elDiscountScopePills.addEventListener("click", function (e) {
+    var btn = e.target.closest(".radio-pill");
+    if (!btn) return;
+    state.discountScope = btn.getAttribute("data-scope");
+    var pills = elDiscountScopePills.querySelectorAll(".radio-pill");
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle("active", pills[i].getAttribute("data-scope") === state.discountScope);
+    }
+    update();
+  });
+
+  elPresetGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".preset-btn");
+    if (!btn) return;
+    var pct = Number(btn.getAttribute("data-pct"));
+    elZheInput.blur();
+    elDownPctInput.blur();
+    syncDiscountControls(pct);
+    update();
+  });
+
+  elZheInput.addEventListener("input", function () {
+    var zhe = parseFloat(this.value);
+    if (isNaN(zhe)) return;
+    syncDiscountControls(zhe * 10);
+    update();
+  });
+
+  elDownPctInput.addEventListener("input", function () {
+    var down = parseFloat(this.value);
+    if (isNaN(down)) return;
+    syncDiscountControls(100 - down);
+    update();
+  });
+
+  elPctSlider.addEventListener("input", function () {
+    var pct = parseFloat(this.value);
+    syncDiscountControls(pct);
+    update();
+  });
+
+  document.getElementById("btnAddToList").addEventListener("click", function () {
+    var res = calculate(state);
+    if (res.baseValue <= 0) {
+      showToast("请先输入大于 0 的计费基数");
+      return;
+    }
+    var item = {
+      project: elProjectName.value.trim() || ("测算项 " + (state.items.length + 1)),
+      serviceName: res.service.name,
+      baseText: fmtBase(res.baseValue, res.service),
+      discountText: fmtZhe(res.discountPct) + (res.service.hasAuditBenefit && state.discountScope === "basic" ? "(基本费)" : ""),
+      baseFee: round2(res.totalBaseFee),
+      finalFee: round2(res.finalFee),
+      floorApplied: res.floorApplied
+    };
+    state.items.push(item);
+    saveItems();
+    renderSummaryList();
+    showToast("已加入汇总清单");
+  });
+
+  document.getElementById("btnDockAdd").addEventListener("click", function () {
+    document.getElementById("btnAddToList").click();
+  });
+
+  document.getElementById("btnDockJump").addEventListener("click", function () {
+    var hero = document.getElementById("resultHero");
+    if (hero && hero.scrollIntoView) {
+      hero.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  document.getElementById("btnCopySheet").addEventListener("click", function () {
+    copyText(buildCalculationText(), "已复制完整计算书");
+  });
+
+  document.getElementById("btnCopyInline").addEventListener("click", function () {
+    copyText(buildCalculationText(), "已复制结果明细");
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", function () {
+    if (isWeChat) {
+      showToast("微信内置浏览器不支持直接打印，请点右上角「···」用默认浏览器打开，或点「复制计算书」");
+      return;
+    }
+    window.print();
+  });
+
+  document.getElementById("btnSample").addEventListener("click", function () {
+    state.serviceId = "settlement_prep";
+    state.unit = "yuan";
+    state.amountRaw = 19120495.99;
+    state.discountPct = 80;
+    state.useFloor = true;
+    state.reduction = 0;
+    state.addition = 0;
+    elProjectName.value = "示例工程结算编制";
+    elFloorToggle.checked = true;
+    var uBtns = elUnitSwitch.querySelectorAll(".unit-btn");
+    for (var i = 0; i < uBtns.length; i++) {
+      uBtns[i].classList.toggle("active", uBtns[i].getAttribute("data-unit") === "yuan");
+    }
+    renderServices();
+    syncAmountInputDisplay();
+    syncDiscountControls(80);
+    update();
+    showToast("已载入示例数据（1,912.05万元 · 8折）");
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    state.amountRaw = 0;
+    state.reduction = 0;
+    state.addition = 0;
+    state.discountPct = 100;
+    elProjectName.value = "";
+    elReductionInput.value = "0";
+    elAdditionInput.value = "0";
+    syncAmountInputDisplay();
+    syncDiscountControls(100);
+    update();
+    showToast("已重置当前输入");
+  });
+
+  document.getElementById("btnClearList").addEventListener("click", function () {
+    if (state.items.length === 0) return;
+    state.items = [];
+    saveItems();
+    renderSummaryList();
+    showToast("已清空汇总清单");
+  });
+
+  document.getElementById("btnCopySummary").addEventListener("click", function () {
+    if (state.items.length === 0) {
+      showToast("汇总清单为空");
+      return;
+    }
+    var sumBase = 0;
+    var sumFinal = 0;
+    var lines = ["【粤价函〔2011〕742号 · 多项目造价咨询费汇总清单】"];
+    state.items.forEach(function (it, i) {
+      sumBase += it.baseFee;
+      sumFinal += it.finalFee;
+      lines.push((i + 1) + ". " + it.project + " | " + it.serviceName + " | 基数:" + it.baseText + " | " + it.discountText + " | 折前:" + fmtMoney(it.baseFee) + "元 | 折后:" + fmtMoney(it.finalFee) + "元");
+    });
+    lines.push("----------------------------------------");
+    lines.push("折前合计：" + fmtMoney(round2(sumBase)) + " 元");
+    lines.push("折后合计：" + fmtMoney(round2(sumFinal)) + " 元（" + rmbToChinese(round2(sumFinal)) + "）");
+    copyText(lines.join("\n"), "已复制汇总清单文本");
+  });
+
+  document.getElementById("btnExportCsv").addEventListener("click", function () {
+    if (state.items.length === 0) {
+      showToast("暂无可导出的汇总项");
+      return;
+    }
+    var rows = [["序号", "项目/备注", "服务类型", "计费基数", "折扣", "742基础费(元)", "折后费用(元)", "是否保底"]];
+    var sumBase = 0;
+    var sumFinal = 0;
+    state.items.forEach(function (it, i) {
+      sumBase += it.baseFee;
+      sumFinal += it.finalFee;
+      rows.push([
+        i + 1,
+        it.project,
+        it.serviceName,
+        it.baseText,
+        it.discountText,
+        it.baseFee.toFixed(2),
+        it.finalFee.toFixed(2),
+        it.floorApplied ? "是" : "否"
+      ]);
+    });
+    rows.push(["合计", "", "", "", "", round2(sumBase).toFixed(2), round2(sumFinal).toFixed(2), ""]);
+
+    var csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(",");
+    }).join("\r\n");
+
+    if (isWeChat) {
+      copyText(csv.replace(/^\uFEFF/, ""), "微信暂不支持直接下载文件，已将 CSV 内容复制到剪贴板");
+      return;
+    }
+
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "742造价咨询费汇总清单.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("已导出 CSV 文件");
+  });
+
+  elRefToggle.addEventListener("click", function () {
+    var isOpen = elRefBody.classList.toggle("open");
+    elRefArrow.textContent = isOpen ? "▴" : "▾";
+  });
+
+  /* Init */
+  renderServices();
+  renderReferenceTable();
+  renderSummaryList();
+  syncDiscountControls(state.discountPct);
+  update();
+})();
+</script>
+</body>
+</html>
